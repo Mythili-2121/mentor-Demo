@@ -219,8 +219,8 @@
                                 <li>
 
                                     <a class="dropdown-item"
-                                       asp-controller="Profile"
-                                       asp-action="Index">
+                                           asp-controller="Account"
+                                           asp-action="Profile">
 
                                         <i class="bi bi-person me-2"></i>
 
@@ -441,16 +441,11 @@
                     </h6>
 
 
-                    @if (User.Identity?.IsAuthenticated == true)
-                    {
-
-                        <a asp-controller="Profile"
-                           asp-action="Index">
-
-                            Profile
-
-                        </a>
-
+                   
+                    
+                       <a asp-controller="Account"
+                             asp-action="Profile">
+                             </a>
 
                         <a asp-controller="Profile"
                            asp-action="Edit">
@@ -459,8 +454,8 @@
 
                         </a>
 
-                    }
-                    else
+                    
+                  @*   else
                     {
 
                         <a asp-controller="Account"
@@ -469,7 +464,7 @@
                             Login
 
                         </a>
-
+ *@
 
                         <a asp-controller="Account"
                            asp-action="Register">

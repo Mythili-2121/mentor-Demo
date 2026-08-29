@@ -1,0 +1,579 @@
+﻿@model mentor.Models.Profile
+
+@{
+    ViewData["Title"] = "Profile";
+    Layout = "_Layout";
+
+    // string fullName = Model.FirstName + " " + Model.LastName;
+
+    // string avatarLetter =
+    //     !string.IsNullOrEmpty(Model.FirstName)
+    //     ? Model.FirstName.Substring(0, 1).ToUpper()
+    //     : "U";
+
+
+}
+
+
+<div class="profile-page">
+
+    <div class="container">
+
+        <!-- Profile Header -->
+        <div class="profile-header">
+
+            <div class="profile-avatar">
+               M
+            </div>
+
+            <div class="profile-header-info">
+
+                <h1>My Profile</h1>
+
+                <p>
+                    Manage your personal information and account details.
+                </p>
+
+            </div>
+
+            <div class="profile-header-action">
+
+                <a asp-controller="Profile"
+                       asp-action="Edit"
+                       class="btn btn-primary">
+
+                    <i class="bi bi-pencil"></i>
+
+                    Edit Profile
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Profile Content -->
+        <div class="row g-4">
+
+
+            <!-- Left Side -->
+            <div class="col-lg-8">
+
+
+                <!-- Personal Information -->
+
+                <div class="profile-card">
+
+                    <div class="profile-card-header">
+
+                        <div>
+
+                            <h3>
+                                Personal Information
+                            </h3>
+
+                            <p>
+                                Your basic account information
+                            </p>
+
+                        </div>
+
+                        <i class="bi bi-person-circle"></i>
+
+                    </div>
+
+
+                    <div class="profile-details">
+
+
+                        <!-- First Name -->
+
+                        <div class="profile-detail-item">
+
+                            <span class="detail-label">
+                                First Name
+                            </span>
+
+                            <span class="detail-value">
+                                @Model.FirstName
+                            </span>
+
+                        </div>
+
+
+                        <!-- Last Name -->
+
+                        <div class="profile-detail-item">
+
+                            <span class="detail-label">
+                                Last Name
+                            </span>
+
+                            <span class="detail-value">
+                                @Model.LastName
+                            </span>
+
+                        </div>
+
+
+                        <!-- Email -->
+
+                        <div class="profile-detail-item">
+
+                            <span class="detail-label">
+                                Email Address
+                            </span>
+
+                            <span class="detail-value">
+                                @Model.Email
+                            </span>
+
+                        </div>
+
+
+                        <!-- Phone -->
+
+                        <div class="profile-detail-item">
+
+                            <span class="detail-label">
+                                Phone Number
+                            </span>
+
+                            <span class="detail-value">
+                                @Model.PhoneNumber
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- Account Information -->
+
+                <div class="profile-card">
+
+                    <div class="profile-card-header">
+
+                        <div>
+
+                            <h3>
+                                Account Information
+                            </h3>
+
+                            <p>
+                                Your MentorApp account details
+                            </p>
+
+                        </div>
+
+                        <i class="bi bi-shield-check"></i>
+
+                    </div>
+
+
+                    <div class="profile-details">
+
+
+                       
+
+
+                        <!-- Account Status -->
+
+                        <div class="profile-detail-item">
+
+                            <span class="detail-label">
+                                Account Status
+                            </span>
+
+                            <span class="status-active">
+
+                                <i class="bi bi-check-circle-fill"></i>
+
+                                Active
+
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- Right Side -->
+
+            <div class="col-lg-4">
+
+
+                <!-- Profile Summary -->
+
+                <div class="profile-card profile-summary">
+
+
+                    <div class="summary-avatar">
+                        M
+                    </div>
+
+@* 
+                    <h3>
+                        @fullName
+                    </h3> *@
+
+
+                  @*   <p class="profile-role">
+
+                        @accountType
+
+                    </p>
+ *@
+
+                    <span class="profile-status">
+
+                        <i class="bi bi-circle-fill"></i>
+
+                        Active
+
+                    </span>
+
+
+                    <hr />
+
+
+                    <!-- Email -->
+
+                    <div class="summary-item">
+
+                        <i class="bi bi-envelope"></i>
+
+                        <span>
+                            @Model.Email
+                        </span>
+
+                    </div>
+
+
+                    <!-- Phone -->
+
+                    <div class="summary-item">
+
+                        <i class="bi bi-phone"></i>
+
+                        <span>
+                            @Model.PhoneNumber
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- Quick Actions -->
+
+                <div class="profile-card">
+
+
+                    <h3 class="quick-title">
+                        Quick Actions
+                    </h3>
+
+
+                    <!-- Edit -->
+
+                    <a asp-controller="Profile"
+                           asp-action="Edit"
+                           class="profile-action">
+
+                        <span>
+
+                            <i class="bi bi-pencil"></i>
+
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Edit Profile
+                            </strong>
+
+                            <small>
+                                Update your information
+                            </small>
+
+                        </div>
+
+                        <i class="bi bi-chevron-right"></i>
+
+                    </a>
+
+
+                    <!-- Reset Password -->
+
+                    <a asp-controller="Account"
+                           asp-action="ResetPassword"
+                           class="profile-action">
+
+                        <span>
+
+                            <i class="bi bi-key"></i>
+
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Reset Password
+                            </strong>
+
+                            <small>
+                                Change your password
+                            </small>
+
+                        </div>
+
+                        <i class="bi bi-chevron-right"></i>
+
+                    </a>
+
+
+                    <!-- Become Mentor -->
+
+                    <a asp-controller="Mentor"
+                           asp-action="BecomeMentor"
+                           class="profile-action">
+
+                        <span>
+
+                            <i class="bi bi-person-workspace"></i>
+
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Become a Mentor
+                            </strong>
+
+                            <small>
+                                Share your knowledge
+                            </small>
+
+                        </div>
+
+                        <i class="bi bi-chevron-right"></i>
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+                        <div class="profile-detail-item">
+
+                            <span class="detail-label">
+                                Phone Number
+                            </span>
+
+                            <span class="detail-value">
+                                +91 98765 43210
+                            </span>
+
+                        </div>
+
+
+              
+
+
+                <!-- Account Information -->
+
+                <div class="profile-card">
+
+                    <div class="profile-card-header">
+
+                        <div>
+
+                            <h3>Account Information</h3>
+
+                            <p>Your MentorApp account details</p>
+
+                        </div>
+
+                        <i class="bi bi-shield-check"></i>
+
+                    </div>
+
+
+                    <div class="profile-details">
+
+                        <div class="profile-detail-item">
+
+                            <span class="detail-label">
+                                Account Type
+                            </span>
+
+                            <span class="detail-value">
+                                Mentee
+                            </span>
+
+                        </div>
+
+
+                        <div class="profile-detail-item">
+
+                            <span class="detail-label">
+                                Member Since
+                            </span>
+
+                            <span class="detail-value">
+                                August 2026
+                            </span>
+
+                        </div>
+
+
+                        <div class="profile-detail-item">
+
+                            <span class="detail-label">
+                                Account Status
+                            </span>
+
+                            <span class="status-active">
+                                <i class="bi bi-check-circle-fill"></i>
+                                Active
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            
+
+
+            <!-- Right Side -->
+
+            <div class="col-lg-4">
+
+                <!-- Profile Summary -->
+
+                <div class="profile-card profile-summary">
+
+                    <div class="summary-avatar">
+                        M
+                    </div>
+
+                    <h3>@Model.FirstName</h3>
+
+                    <p class="profile-role">
+                        Mentee
+                    </p>
+
+                    <span class="profile-status">
+                        <i class="bi bi-circle-fill"></i>
+                        Active
+                    </span>
+
+                    <hr />
+
+                    <div class="summary-item">
+
+                        <i class="bi bi-envelope"></i>
+
+                        <span>
+                            @Model.Email
+                        </span>
+
+                    </div>
+
+
+                    <div class="summary-item">
+
+                        <i class="bi bi-phone"></i>
+
+                        <span>
+                            @Model.PhoneNumber
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Quick Actions -->
+
+                <div class="profile-card">
+
+                    <h3 class="quick-title">
+                        Quick Actions
+                    </h3>
+
+
+                    <a href="/Profile/Edit" class="profile-action">
+
+                        <span>
+                            <i class="bi bi-pencil"></i>
+                        </span>
+
+                        <div>
+                            <strong>Edit Profile</strong>
+                            <small>Update your information</small>
+                        </div>
+
+                        <i class="bi bi-chevron-right"></i>
+
+                    </a>
+
+
+                    <a href="/Account/ResetPassword" class="profile-action">
+
+                        <span>
+                            <i class="bi bi-key"></i>
+                        </span>
+
+                        <div>
+                            <strong>Reset Password</strong>
+                            <small>Change your password</small>
+                        </div>
+
+                        <i class="bi bi-chevron-right"></i>
+
+                    </a>
+
+
+                    <a href="/Mentor/BecomeMentor" class="profile-action">
+
+                        <span>
+                            <i class="bi bi-person-workspace"></i>
+                        </span>
+
+                        <div>
+                            <strong>Become a Mentor</strong>
+                            <small>Share your knowledge</small>
+                        </div>
+
+                        <i class="bi bi-chevron-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+ 

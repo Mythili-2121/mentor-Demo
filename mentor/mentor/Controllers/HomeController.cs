@@ -1,6 +1,7 @@
-using System.Diagnostics;
 using mentor.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
+using System.Diagnostics;
 
 namespace mentor.Controllers
 {
@@ -15,6 +16,8 @@ namespace mentor.Controllers
         {
             return View();
         }
+        
+       
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
