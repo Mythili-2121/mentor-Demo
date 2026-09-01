@@ -1,11 +1,7 @@
-<<<<<<< Updated upstream
-﻿using Microsoft.AspNetCore.Mvc;
-=======
 ﻿using mentor.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 using System.Reflection;
->>>>>>> Stashed changes
 
 namespace mentor.Controllers
 {
@@ -15,55 +11,47 @@ namespace mentor.Controllers
         {
             return View();
         }
-<<<<<<< Updated upstream
-=======
-
->>>>>>> Stashed changes
         public IActionResult Login()
         {
             return View();
         }
-<<<<<<< Updated upstream
-=======
 
->>>>>>> Stashed changes
         [HttpGet]
-        public IActionResult Register()
+        public IActionResult Register(mentor.Models.Register regModel )
         {
             return View();
         }
         [HttpPost]
-        public IActionResult RegisterPost()
+        public IActionResult RegisterPost(mentor.Models.Register regModel)
+
         {
-<<<<<<< Updated upstream
-            return View();
-        }
-=======
+            
             if (!ModelState.IsValid)
             {
                 return View("Register", regModel);
             }
+            else
+           
             {
                 SqlConnection conn = new SqlConnection();
                 conn.ConnectionString = @"Data Source = NIRTHIK\SQLEXPRESS; Initial Catalog = MentorApplicationDB; Integrated Security = True; Persist Security Info = False; Encrypt = false; TrustServerCertificate = True;";
                 conn.Open();
                 string query = $"INSERT INTO Users (FirstName, LastName, Email,PhoneNumber ,PasswordHash) VALUES ('{regModel.FirstName}','{regModel.LastName}','{regModel.Email}','{regModel.Phone}','{regModel.Password}')";
                 SqlCommand cmd = new SqlCommand(query, conn);
-                int userId =1;
+                int userId = 1;
                 HttpContext.Session.SetInt32("UserId", userId);
 
                 HttpContext.Session.SetString(
                     "UserName",
                     regModel.FirstName);
-    
-                   
+
+
                 return RedirectToAction("Profile");
-                   
-                }
+
+            }
             }
         
-        
->>>>>>> Stashed changes
+       
         public IActionResult ForgotPassword()
         {
             return View();
